@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.university.employment.mapper.JobPositionMapper">
+
+    <!-- 分页查询职位列表（带筛选条件） -->
+    <select id="selectJobPage" resultType="com.university.employment.entity.JobPosition">
+        SELECT jp.*, ci.company_name, ci.logo as company_logo
+        FROM job_position jp
+        LEFT JOIN company_info ci ON jp.company_id = ci.id
+        <where>
+            jp.status = 1
+            <if test="params.industry != null and params.industry != ''">
+                AND jp.industry = #{params.industry}
+            </if>
+            <if test="params.city != null and params.city != ''">
+                AND jp.city = #{params.city}
+            </if>
+            <if test="params.salaryMin != null">
+                AND jp.salary_min >= #{params.salaryMin}
+            </if>
+            <if test="params.salaryMax != null">
+                AND jp.salary_max &lt;= #{params.salaryMax}
+            </if>
+            <if test="params.educationRequirement != null and params.educationRequirement != ''">
+                AND jp.education_requirement = #{params.educationRequirement}
+            </if>
+            <if test="params.keyword != null and params.keyword != ''">
+                AND (jp.title LIKE CONCAT('%', #{params.keyword}, '%') 
+                     OR jp.description LIKE CONCAT('%', #{params.keyword}, '%')
+                     OR ci.company_name LIKE CONCAT('%', #{params.keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY jp.create_time DESC
+    </select>
+
+    <!-- 增加浏览次数 -->
+    <update id="increaseViewCount">
+        UPDATE job_position 
+        SET view_count = view_count + 1 
+        WHERE id = #{jobId}
+    </update>
+
+    <!-- 增加投递次数 -->
+    <update id="increaseApplyCount">
+        UPDATE job_position 
+        SET apply_count = apply_count + 1 
+        WHERE id = #{jobId}
+    </update>
+
+</mapper>
+

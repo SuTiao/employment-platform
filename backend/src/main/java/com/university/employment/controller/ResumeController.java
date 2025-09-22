@@ -1,0 +1,74 @@
+package com.university.employment.controller;
+
+import com.university.employment.common.Result;
+import com.university.employment.entity.Resume;
+import com.university.employment.service.ResumeService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+
+/**
+ * 简历控制器
+ */
+@RestController
+@RequestMapping("/api/resume")
+public class ResumeController {
+
+    @Autowired
+    private ResumeService resumeService;
+
+    /**
+     * 创建简历
+     */
+    @PostMapping
+    public Result<Void> createResume(@Valid @RequestBody Resume resume,
+                                    @RequestHeader("User-Id") Long studentId) {
+        resume.setStudentId(studentId);
+        resumeService.createResume(resume);
+        return Result.success();
+    }
+
+    /**
+     * 更新简历
+     */
+    @PutMapping("/{resumeId}")
+    public Result<Void> updateResume(@PathVariable Long resumeId,
+                                    @Valid @RequestBody Resume resume,
+                                    @RequestHeader("User-Id") Long studentId) {
+        resume.setId(resumeId);
+        resume.setStudentId(studentId);
+        resumeService.updateResume(resume);
+        return Result.success();
+    }
+
+    /**
+     * 获取学生简历列表
+     */
+    @GetMapping("/student")
+    public Result<Object> getStudentResumes(@RequestHeader("User-Id") Long studentId) {
+        Object result = resumeService.getStudentResumes(studentId);
+        return Result.success(result);
+    }
+
+    /**
+     * 设置默认简历
+     */
+    @PutMapping("/{resumeId}/default")
+    public Result<Void> setDefaultResume(@PathVariable Long resumeId,
+                                        @RequestHeader("User-Id") Long studentId) {
+        resumeService.setDefaultResume(resumeId, studentId);
+        return Result.success();
+    }
+
+    /**
+     * 导出简历PDF
+     */
+    @GetMapping("/{resumeId}/export")
+    public Result<byte[]> exportResumePdf(@PathVariable Long resumeId,
+                                         @RequestHeader("User-Id") Long studentId) {
+        byte[] result = resumeService.exportResumePdf(resumeId);
+        return Result.success(result);
+    }
+}
+
