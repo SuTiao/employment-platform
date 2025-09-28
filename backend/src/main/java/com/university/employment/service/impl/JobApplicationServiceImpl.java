@@ -8,18 +8,19 @@ import com.university.employment.common.PageResult;
 import com.university.employment.dto.JobApplicationDTO;
 import com.university.employment.entity.ApplicationStatusLog;
 import com.university.employment.entity.JobApplication;
+import com.university.employment.entity.JobPosition;
+import com.university.employment.entity.Resume;
 import com.university.employment.enums.ApplicationStatus;
 import com.university.employment.mapper.ApplicationStatusLogMapper;
 import com.university.employment.mapper.JobApplicationMapper;
 import com.university.employment.mapper.JobPositionMapper;
+import com.university.employment.mapper.ResumeMapper;
 import com.university.employment.service.JobApplicationService;
 import com.university.employment.vo.JobApplicationVO;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -35,6 +36,9 @@ public class JobApplicationServiceImpl extends ServiceImpl<JobApplicationMapper,
     @Autowired
     private JobPositionMapper jobPositionMapper;
 
+    @Autowired
+    private ResumeMapper resumeMapper;
+
     @Override
     @Transactional
     public void applyJob(JobApplicationDTO applicationDTO, Long studentId) {
@@ -42,11 +46,23 @@ public class JobApplicationServiceImpl extends ServiceImpl<JobApplicationMapper,
         LambdaQueryWrapper<JobApplication> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(JobApplication::getStudentId, studentId)
                .eq(JobApplication::getJobId, applicationDTO.getJobId());
-        
+
         if (count(wrapper) > 0) {
             throw new RuntimeException("您已经投递过该职位");
         }
-        
+
+        // 校验职位有效性
+        JobPosition jobPosition = jobPositionMapper.selectById(applicationDTO.getJobId());
+        if (jobPosition == null || jobPosition.getStatus() == null || jobPosition.getStatus() == 0) {
+            throw new RuntimeException("职位不可投递");
+        }
+
+        // 校验简历归属
+        Resume resume = resumeMapper.selectById(applicationDTO.getResumeId());
+        if (resume == null || !studentId.equals(resume.getStudentId())) {
+            throw new RuntimeException("简历不存在或无权限");
+        }
+
         // 创建投递记录
         JobApplication application = new JobApplication();
         application.setStudentId(studentId);
@@ -57,10 +73,10 @@ public class JobApplicationServiceImpl extends ServiceImpl<JobApplicationMapper,
         application.setAttachmentUrl(applicationDTO.getAttachmentUrl());
         
         save(application);
-        
+
         // 增加职位投递次数
         jobPositionMapper.increaseApplyCount(applicationDTO.getJobId());
-        
+
         // 记录状态变更日志
         recordStatusLog(application.getId(), null, ApplicationStatus.APPLIED.getCode(), 
                        studentId, 1, "学生投递");
@@ -68,31 +84,25 @@ public class JobApplicationServiceImpl extends ServiceImpl<JobApplicationMapper,
 
     @Override
     public PageResult<JobApplicationVO> getStudentApplicationPage(Long studentId, Long current, Long size) {
-        Page<JobApplication> page = new Page<>(current, size);
-        IPage<JobApplication> applicationPage = baseMapper.selectStudentApplicationPage(page, studentId);
-        
-        List<JobApplicationVO> voList = applicationPage.getRecords().stream().map(application -> {
-            JobApplicationVO vo = new JobApplicationVO();
-            BeanUtils.copyProperties(application, vo);
-            vo.setStatusDesc(ApplicationStatus.getByCode(application.getStatus()).getDesc());
-            return vo;
-        }).collect(Collectors.toList());
-        
+        Page<JobApplicationVO> page = new Page<>(current, size);
+        IPage<JobApplicationVO> applicationPage = baseMapper.selectStudentApplicationPage(page, studentId);
+
+        List<JobApplicationVO> voList = applicationPage.getRecords().stream()
+                .peek(vo -> vo.setStatusDesc(getStatusDesc(vo.getStatus())))
+                .collect(Collectors.toList());
+
         return new PageResult<>(voList, applicationPage.getTotal(), applicationPage.getCurrent(), applicationPage.getSize());
     }
 
     @Override
     public PageResult<JobApplicationVO> getHrApplicationPage(Long hrId, Long current, Long size) {
-        Page<JobApplication> page = new Page<>(current, size);
-        IPage<JobApplication> applicationPage = baseMapper.selectHrApplicationPage(page, hrId);
-        
-        List<JobApplicationVO> voList = applicationPage.getRecords().stream().map(application -> {
-            JobApplicationVO vo = new JobApplicationVO();
-            BeanUtils.copyProperties(application, vo);
-            vo.setStatusDesc(ApplicationStatus.getByCode(application.getStatus()).getDesc());
-            return vo;
-        }).collect(Collectors.toList());
-        
+        Page<JobApplicationVO> page = new Page<>(current, size);
+        IPage<JobApplicationVO> applicationPage = baseMapper.selectHrApplicationPage(page, hrId);
+
+        List<JobApplicationVO> voList = applicationPage.getRecords().stream()
+                .peek(vo -> vo.setStatusDesc(getStatusDesc(vo.getStatus())))
+                .collect(Collectors.toList());
+
         return new PageResult<>(voList, applicationPage.getTotal(), applicationPage.getCurrent(), applicationPage.getSize());
     }
 
@@ -146,5 +156,9 @@ public class JobApplicationServiceImpl extends ServiceImpl<JobApplicationMapper,
         log.setRemark(remark);
         statusLogMapper.insert(log);
     }
-}
 
+    private String getStatusDesc(Integer status) {
+        ApplicationStatus applicationStatus = ApplicationStatus.getByCode(status);
+        return applicationStatus != null ? applicationStatus.getDesc() : "";
+    }
+}

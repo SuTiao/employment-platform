@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 
 /**
  * 简历控制器
@@ -46,8 +47,8 @@ public class ResumeController {
      * 获取学生简历列表
      */
     @GetMapping("/student")
-    public Result<Object> getStudentResumes(@RequestHeader("User-Id") Long studentId) {
-        Object result = resumeService.getStudentResumes(studentId);
+    public Result<List<Resume>> getStudentResumes(@RequestHeader("User-Id") Long studentId) {
+        List<Resume> result = resumeService.getStudentResumes(studentId);
         return Result.success(result);
     }
 

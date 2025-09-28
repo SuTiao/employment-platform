@@ -3,10 +3,32 @@
 <mapper namespace="com.university.employment.mapper.JobPositionMapper">
 
     <!-- 分页查询职位列表（带筛选条件） -->
-    <select id="selectJobPage" resultType="com.university.employment.entity.JobPosition">
-        SELECT jp.*, ci.company_name, ci.logo as company_logo
+    <select id="selectJobPage" resultType="com.university.employment.vo.JobPositionVO">
+        SELECT
+            jp.id,
+            jp.company_id,
+            jp.hr_id,
+            ci.company_name,
+            ci.logo AS company_logo,
+            jp.title,
+            jp.industry,
+            jp.city,
+            jp.salary_min,
+            jp.salary_max,
+            jp.education_requirement,
+            jp.work_experience,
+            jp.job_type,
+            jp.description,
+            jp.requirements,
+            jp.benefits,
+            jp.deadline,
+            jp.view_count,
+            jp.apply_count,
+            jp.create_time,
+            CASE WHEN jf.id IS NULL THEN 0 ELSE 1 END AS is_favorite
         FROM job_position jp
         LEFT JOIN company_info ci ON jp.company_id = ci.id
+        LEFT JOIN job_favorite jf ON jf.job_id = jp.id AND jf.student_id = #{studentId}
         <where>
             jp.status = 1
             <if test="params.industry != null and params.industry != ''">
@@ -16,7 +38,7 @@
                 AND jp.city = #{params.city}
             </if>
             <if test="params.salaryMin != null">
-                AND jp.salary_min >= #{params.salaryMin}
+                AND jp.salary_min &gt;= #{params.salaryMin}
             </if>
             <if test="params.salaryMax != null">
                 AND jp.salary_max &lt;= #{params.salaryMax}
@@ -25,12 +47,42 @@
                 AND jp.education_requirement = #{params.educationRequirement}
             </if>
             <if test="params.keyword != null and params.keyword != ''">
-                AND (jp.title LIKE CONCAT('%', #{params.keyword}, '%') 
+                AND (jp.title LIKE CONCAT('%', #{params.keyword}, '%')
                      OR jp.description LIKE CONCAT('%', #{params.keyword}, '%')
                      OR ci.company_name LIKE CONCAT('%', #{params.keyword}, '%'))
             </if>
         </where>
         ORDER BY jp.create_time DESC
+    </select>
+
+    <!-- 查询职位详情 -->
+    <select id="selectJobDetail" resultType="com.university.employment.vo.JobPositionVO">
+        SELECT
+            jp.id,
+            jp.company_id,
+            jp.hr_id,
+            ci.company_name,
+            ci.logo AS company_logo,
+            jp.title,
+            jp.industry,
+            jp.city,
+            jp.salary_min,
+            jp.salary_max,
+            jp.education_requirement,
+            jp.work_experience,
+            jp.job_type,
+            jp.description,
+            jp.requirements,
+            jp.benefits,
+            jp.deadline,
+            jp.view_count,
+            jp.apply_count,
+            jp.create_time,
+            CASE WHEN jf.id IS NULL THEN 0 ELSE 1 END AS is_favorite
+        FROM job_position jp
+        LEFT JOIN company_info ci ON jp.company_id = ci.id
+        LEFT JOIN job_favorite jf ON jf.job_id = jp.id AND jf.student_id = #{studentId}
+        WHERE jp.id = #{jobId}
     </select>
 
     <!-- 增加浏览次数 -->

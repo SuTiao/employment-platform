@@ -1,17 +1,14 @@
 package com.university.employment.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.university.employment.common.PageResult;
 import com.university.employment.dto.JobSearchDTO;
 import com.university.employment.entity.JobPosition;
-import com.university.employment.enums.ApplicationStatus;
 import com.university.employment.mapper.JobPositionMapper;
 import com.university.employment.service.JobPositionService;
 import com.university.employment.vo.JobPositionVO;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +16,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import org.springframework.beans.BeanUtils;
 
 /**
  * 职位服务实现类
@@ -28,8 +26,8 @@ public class JobPositionServiceImpl extends ServiceImpl<JobPositionMapper, JobPo
 
     @Override
     public PageResult<JobPositionVO> getJobPage(JobSearchDTO searchDTO, Long studentId) {
-        Page<JobPosition> page = new Page<>(searchDTO.getCurrent(), searchDTO.getSize());
-        
+        Page<JobPositionVO> page = new Page<>(searchDTO.getCurrent(), searchDTO.getSize());
+
         Map<String, Object> params = new HashMap<>();
         params.put("industry", searchDTO.getIndustry());
         params.put("city", searchDTO.getCity());
@@ -37,36 +35,29 @@ public class JobPositionServiceImpl extends ServiceImpl<JobPositionMapper, JobPo
         params.put("salaryMax", searchDTO.getSalaryMax());
         params.put("educationRequirement", searchDTO.getEducationRequirement());
         params.put("keyword", searchDTO.getKeyword());
-        
-        IPage<JobPosition> jobPage = baseMapper.selectJobPage(page, params);
-        
-        List<JobPositionVO> voList = jobPage.getRecords().stream().map(job -> {
-            JobPositionVO vo = new JobPositionVO();
-            BeanUtils.copyProperties(job, vo);
-            // TODO: 设置收藏状态
-            vo.setIsFavorite(false);
-            return vo;
-        }).collect(Collectors.toList());
-        
+
+        IPage<JobPositionVO> jobPage = baseMapper.selectJobPage(page, studentId, params);
+
+        List<JobPositionVO> voList = jobPage.getRecords().stream()
+                .peek(vo -> vo.setIsFavorite(Boolean.TRUE.equals(vo.getIsFavorite())))
+                .collect(Collectors.toList());
+
         return new PageResult<>(voList, jobPage.getTotal(), jobPage.getCurrent(), jobPage.getSize());
     }
 
     @Override
     public JobPositionVO getJobDetail(Long jobId, Long studentId) {
-        JobPosition job = getById(jobId);
-        if (job == null) {
+        JobPositionVO jobDetail = baseMapper.selectJobDetail(jobId, studentId);
+        if (jobDetail == null) {
             throw new RuntimeException("职位不存在");
         }
-        
-        JobPositionVO vo = new JobPositionVO();
-        BeanUtils.copyProperties(job, vo);
-        // TODO: 设置收藏状态
-        vo.setIsFavorite(false);
-        
+
+        jobDetail.setIsFavorite(Boolean.TRUE.equals(jobDetail.getIsFavorite()));
+
         // 增加浏览次数
         increaseViewCount(jobId);
-        
-        return vo;
+
+        return jobDetail;
     }
 
     @Override

@@ -3,6 +3,8 @@ package com.university.employment.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.university.employment.entity.Resume;
 
+import java.util.List;
+
 /**
  * 简历服务接口
  */
@@ -21,7 +23,7 @@ public interface ResumeService extends IService<Resume> {
     /**
      * 获取学生简历列表
      */
-    Object getStudentResumes(Long studentId);
+    List<Resume> getStudentResumes(Long studentId);
 
     /**
      * 设置默认简历
