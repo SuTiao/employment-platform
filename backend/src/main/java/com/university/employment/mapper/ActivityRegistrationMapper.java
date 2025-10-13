@@ -5,7 +5,7 @@ import com.university.employment.entity.ActivityRegistration;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * 活动报名Mapper接口
+ * Activity registration mapper interface.
  */
 @Mapper
 public interface ActivityRegistrationMapper extends BaseMapper<ActivityRegistration> {

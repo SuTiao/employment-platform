@@ -3,48 +3,48 @@ package com.university.employment.dto;
 import lombok.Data;
 
 /**
- * 职位搜索DTO
+ * Job search DTO.
  */
 @Data
 public class JobSearchDTO {
     
     /**
-     * 行业
+     * Industry.
      */
     private String industry;
     
     /**
-     * 城市
+     * City.
      */
     private String city;
     
     /**
-     * 最低薪资
+     * Minimum salary.
      */
     private Integer salaryMin;
     
     /**
-     * 最高薪资
+     * Maximum salary.
      */
     private Integer salaryMax;
     
     /**
-     * 学历要求
+     * Education requirement.
      */
     private String educationRequirement;
     
     /**
-     * 关键字
+     * Keyword.
      */
     private String keyword;
     
     /**
-     * 当前页
+     * Current page.
      */
     private Long current = 1L;
     
     /**
-     * 每页大小
+     * Page size.
      */
     private Long size = 10L;
 }

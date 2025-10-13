@@ -4,15 +4,15 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
- * 用户类型枚举
+ * User type enumeration.
  */
 @Getter
 @AllArgsConstructor
 public enum UserType {
-    STUDENT(1, "学生"),
+    STUDENT(1, "Student"),
     HR(2, "HR"),
-    TEACHER(3, "教师"),
-    ADMIN(4, "管理员");
+    TEACHER(3, "Teacher"),
+    ADMIN(4, "Administrator");
 
     private final Integer code;
     private final String desc;

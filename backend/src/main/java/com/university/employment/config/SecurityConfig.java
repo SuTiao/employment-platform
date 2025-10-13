@@ -15,7 +15,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.Arrays;
 
 /**
- * Spring Security配置
+ * Spring Security configuration.
  */
 @Configuration
 @EnableWebSecurity

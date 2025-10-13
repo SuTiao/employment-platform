@@ -12,16 +12,16 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * JWT工具类
+ * JWT utility class.
  */
 @Component
 public class JwtUtils {
 
     private static final String SECRET = "university-employment-platform-secret-key-2024";
-    private static final long EXPIRATION = 7 * 24 * 60 * 60 * 1000L; // 7天
+    private static final long EXPIRATION = 7 * 24 * 60 * 60 * 1000L; // 7 days
 
     /**
-     * 生成JWT token
+     * Generate a JWT token.
      */
     public String generateToken(Long userId, Integer userType, String username) {
         Map<String, Object> claims = new HashMap<>();
@@ -33,7 +33,7 @@ public class JwtUtils {
     }
 
     /**
-     * 创建token
+     * Create a token with the supplied claims.
      */
     private String createToken(Map<String, Object> claims, String subject) {
         Date now = new Date();
@@ -51,7 +51,7 @@ public class JwtUtils {
     }
 
     /**
-     * 从token中获取用户ID
+     * Extract the user ID from the token.
      */
     public Long getUserIdFromToken(String token) {
         Claims claims = getClaimsFromToken(token);
@@ -59,7 +59,7 @@ public class JwtUtils {
     }
 
     /**
-     * 从token中获取用户类型
+     * Extract the user type from the token.
      */
     public Integer getUserTypeFromToken(String token) {
         Claims claims = getClaimsFromToken(token);
@@ -67,7 +67,7 @@ public class JwtUtils {
     }
 
     /**
-     * 从token中获取用户名
+     * Extract the username from the token.
      */
     public String getUsernameFromToken(String token) {
         Claims claims = getClaimsFromToken(token);
@@ -75,7 +75,7 @@ public class JwtUtils {
     }
 
     /**
-     * 验证token是否有效
+     * Validate that the token matches the username and is not expired.
      */
     public Boolean validateToken(String token, String username) {
         String tokenUsername = getUsernameFromToken(token);
@@ -83,7 +83,7 @@ public class JwtUtils {
     }
 
     /**
-     * 检查token是否过期
+     * Check whether the token has expired.
      */
     private Boolean isTokenExpired(String token) {
         Date expiration = getExpirationDateFromToken(token);
@@ -91,7 +91,7 @@ public class JwtUtils {
     }
 
     /**
-     * 从token中获取过期时间
+     * Retrieve the token expiration time.
      */
     private Date getExpirationDateFromToken(String token) {
         Claims claims = getClaimsFromToken(token);
@@ -99,7 +99,7 @@ public class JwtUtils {
     }
 
     /**
-     * 从token中获取Claims
+     * Retrieve the claims from the token.
      */
     private Claims getClaimsFromToken(String token) {
         SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes());

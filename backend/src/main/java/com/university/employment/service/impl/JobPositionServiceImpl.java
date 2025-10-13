@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.BeanUtils;
 
 /**
- * 职位服务实现类
+ * Job position service implementation.
  */
 @Service
 public class JobPositionServiceImpl extends ServiceImpl<JobPositionMapper, JobPosition> implements JobPositionService {
@@ -49,12 +49,12 @@ public class JobPositionServiceImpl extends ServiceImpl<JobPositionMapper, JobPo
     public JobPositionVO getJobDetail(Long jobId, Long studentId) {
         JobPositionVO jobDetail = baseMapper.selectJobDetail(jobId, studentId);
         if (jobDetail == null) {
-            throw new RuntimeException("职位不存在");
+            throw new RuntimeException("Job position not found");
         }
 
         jobDetail.setIsFavorite(Boolean.TRUE.equals(jobDetail.getIsFavorite()));
 
-        // 增加浏览次数
+        // Increment the view count.
         increaseViewCount(jobId);
 
         return jobDetail;
@@ -95,13 +95,13 @@ public class JobPositionServiceImpl extends ServiceImpl<JobPositionMapper, JobPo
     public void copyJob(Long jobId) {
         JobPosition originalJob = getById(jobId);
         if (originalJob == null) {
-            throw new RuntimeException("原职位不存在");
+            throw new RuntimeException("Original job position not found");
         }
         
         JobPosition newJob = new JobPosition();
         BeanUtils.copyProperties(originalJob, newJob);
         newJob.setId(null);
-        newJob.setTitle(originalJob.getTitle() + "_副本");
+        newJob.setTitle(originalJob.getTitle() + "_copy");
         newJob.setStatus(0);
         newJob.setViewCount(0);
         newJob.setApplyCount(0);
@@ -123,7 +123,7 @@ public class JobPositionServiceImpl extends ServiceImpl<JobPositionMapper, JobPo
                     removeById(jobId);
                     break;
                 default:
-                    throw new RuntimeException("不支持的操作类型");
+                    throw new RuntimeException("Unsupported operation type");
             }
         }
     }

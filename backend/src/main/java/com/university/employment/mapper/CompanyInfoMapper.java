@@ -5,7 +5,7 @@ import com.university.employment.entity.CompanyInfo;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * 企业信息Mapper接口
+ * Company information mapper interface.
  */
 @Mapper
 public interface CompanyInfoMapper extends BaseMapper<CompanyInfo> {

@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.university.employment.mapper.ActivityMapper">
 
-    <!-- 分页查询活动列表 -->
+    <!-- Paginated query for the activity list -->
     <select id="selectActivityPage" resultType="com.university.employment.entity.Activity">
         SELECT a.*, su.real_name as organizer_name
         FROM activity a
@@ -20,7 +20,7 @@
         ORDER BY a.start_time ASC
     </select>
 
-    <!-- 增加参与人数 -->
+    <!-- Increment participant count -->
     <update id="increaseParticipants">
         UPDATE activity 
         SET current_participants = current_participants + 1 

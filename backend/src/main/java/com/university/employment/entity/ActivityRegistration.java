@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 活动报名表
+ * Activity registration entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -15,32 +15,32 @@ public class ActivityRegistration extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 活动ID
+     * Activity ID.
      */
     private Long activityId;
 
     /**
-     * 学生ID
+     * Student ID.
      */
     private Long studentId;
 
     /**
-     * 企业ID
+     * Company ID.
      */
     private Long companyId;
 
     /**
-     * 参与者类型：1-学生，2-企业
+     * Participant type: 1 - Student, 2 - Company.
      */
     private Integer participantType;
 
     /**
-     * 状态：1-待审核，2-已通过，3-已驳回
+     * Status: 1 - Pending review, 2 - Approved, 3 - Rejected.
      */
     private Integer status;
 
     /**
-     * 备注
+     * Remark.
      */
     private String remark;
 }

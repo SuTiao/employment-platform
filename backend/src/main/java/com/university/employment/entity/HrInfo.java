@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * HR信息表
+ * HR information entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -15,32 +15,32 @@ public class HrInfo extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 用户ID
+     * User ID.
      */
     private Long userId;
 
     /**
-     * 企业ID
+     * Company ID.
      */
     private Long companyId;
 
     /**
-     * 部门
+     * Department.
      */
     private String department;
 
     /**
-     * 职位
+     * Position.
      */
     private String position;
 
     /**
-     * 工作电话
+     * Work phone.
      */
     private String workPhone;
 
     /**
-     * 工作邮箱
+     * Work email.
      */
     private String workEmail;
 }

@@ -5,42 +5,42 @@ import com.university.employment.common.PageResult;
 import com.university.employment.entity.Activity;
 
 /**
- * 活动服务接口
+ * Activity service interface.
  */
 public interface ActivityService extends IService<Activity> {
 
     /**
-     * 分页查询活动列表
+     * Retrieve a paginated list of activities.
      */
     PageResult<Activity> getActivityPage(Long current, Long size, Integer type, String keyword);
 
     /**
-     * 创建活动
+     * Create an activity.
      */
     void createActivity(Activity activity);
 
     /**
-     * 更新活动
+     * Update an activity.
      */
     void updateActivity(Activity activity);
 
     /**
-     * 报名活动
+     * Register for an activity.
      */
     void registerActivity(Long activityId, Long participantId, Integer participantType);
 
     /**
-     * 审核活动报名
+     * Review an activity registration.
      */
     void auditActivityRegistration(Long registrationId, Integer status, String remark);
 
     /**
-     * 生成签到二维码
+     * Generate a check-in QR code.
      */
     String generateCheckInQrCode(Long activityId);
 
     /**
-     * 导出报名名单
+     * Export the registration roster.
      */
     byte[] exportRegistrationList(Long activityId);
 }

@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * 简历服务实现类
+ * Resume service implementation.
  */
 @Service
 public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, Resume> implements ResumeService {
@@ -35,15 +35,15 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, Resume> impleme
     @Transactional
     public void createResume(Resume resume) {
         if (resume.getStudentId() == null) {
-            throw new RuntimeException("学生ID不能为空");
+            throw new RuntimeException("Student ID must not be null");
         }
 
-        // 如果标记为默认简历，则先清除其他默认
+        // If marked as the default resume, clear other defaults first.
         Integer isDefault = resume.getIsDefault();
         if (Objects.equals(isDefault, 1)) {
             clearDefaultFlag(resume.getStudentId());
         } else {
-            // 如果学生还没有简历，则自动设为默认
+            // Automatically set as default if the student has no resume yet.
             long count = lambdaQuery()
                     .eq(Resume::getStudentId, resume.getStudentId())
                     .count();
@@ -58,7 +58,7 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, Resume> impleme
     @Transactional
     public void updateResume(Resume resume) {
         if (resume.getId() == null || resume.getStudentId() == null) {
-            throw new RuntimeException("参数错误");
+            throw new RuntimeException("Invalid parameters");
         }
 
         Resume existing = getOwnedResume(resume.getId(), resume.getStudentId());
@@ -69,7 +69,7 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, Resume> impleme
             clearDefaultFlag(resume.getStudentId());
             resume.setIsDefault(1);
         } else if (resume.getIsDefault() == null) {
-            // 未显式指定默认状态时保留原值
+            // Retain the original value when the default flag is not specified.
             resume.setIsDefault(existing.getIsDefault());
         }
 
@@ -103,27 +103,27 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, Resume> impleme
     public Integer calculateCompleteness(Resume resume) {
         int completeness = 0;
         
-        // 基本信息 20%
+        // Basic information 20%
         if (StrUtil.isNotBlank(resume.getBasicInfo())) {
             completeness += 20;
         }
         
-        // 教育经历 25%
+        // Education background 25%
         if (StrUtil.isNotBlank(resume.getEducationInfo())) {
             completeness += 25;
         }
         
-        // 项目经历 25%
+        // Project experience 25%
         if (StrUtil.isNotBlank(resume.getProjectInfo())) {
             completeness += 25;
         }
         
-        // 技能信息 15%
+        // Skills 15%
         if (StrUtil.isNotBlank(resume.getSkillInfo())) {
             completeness += 15;
         }
         
-        // 获奖信息 15%
+        // Awards 15%
         if (StrUtil.isNotBlank(resume.getAwardInfo())) {
             completeness += 15;
         }
@@ -135,7 +135,7 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, Resume> impleme
     public byte[] exportResumePdf(Long resumeId) {
         Resume resume = getById(resumeId);
         if (resume == null) {
-            throw new RuntimeException("简历不存在");
+            throw new RuntimeException("Resume not found");
         }
 
         try (PDDocument document = new PDDocument();
@@ -154,16 +154,16 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, Resume> impleme
                 contentStream.setFont(headingFont, 18);
                 contentStream.setLeading(22f);
                 contentStream.newLineAtOffset(50, page.getMediaBox().getHeight() - 60);
-                contentStream.showText(StrUtil.isNotBlank(resume.getTitle()) ? resume.getTitle() : "个人简历");
+                contentStream.showText(StrUtil.isNotBlank(resume.getTitle()) ? resume.getTitle() : "Resume");
                 contentStream.newLine();
 
                 contentStream.setLeading(18f);
 
-                writeSection(contentStream, headingFont, contentFont, "基本信息", resume.getBasicInfo(), usableWidth);
-                writeSection(contentStream, headingFont, contentFont, "教育经历", resume.getEducationInfo(), usableWidth);
-                writeSection(contentStream, headingFont, contentFont, "项目经历", resume.getProjectInfo(), usableWidth);
-                writeSection(contentStream, headingFont, contentFont, "技能信息", resume.getSkillInfo(), usableWidth);
-                writeSection(contentStream, headingFont, contentFont, "获奖信息", resume.getAwardInfo(), usableWidth);
+                writeSection(contentStream, headingFont, contentFont, "Basic Information", resume.getBasicInfo(), usableWidth);
+                writeSection(contentStream, headingFont, contentFont, "Education", resume.getEducationInfo(), usableWidth);
+                writeSection(contentStream, headingFont, contentFont, "Projects", resume.getProjectInfo(), usableWidth);
+                writeSection(contentStream, headingFont, contentFont, "Skills", resume.getSkillInfo(), usableWidth);
+                writeSection(contentStream, headingFont, contentFont, "Awards", resume.getAwardInfo(), usableWidth);
 
                 contentStream.endText();
             }
@@ -171,22 +171,22 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, Resume> impleme
             document.save(outputStream);
             return outputStream.toByteArray();
         } catch (IOException ex) {
-            throw new RuntimeException("导出简历失败", ex);
+            throw new RuntimeException("Failed to export resume", ex);
         }
     }
 
     // /**
-    //  * 解析内容字体，优先加载支持中文的系统字体，否则退回标准字体
+    //  * Resolve the content font, preferring system fonts with CJK support before falling back.
     //  */
     private PDFont resolveContentFont(PDDocument document) throws IOException {
-        // 常见的中文字体候选（Windows / macOS / Linux）
+        // Common CJK font candidates (Windows / macOS / Linux).
         List<String> candidates = Arrays.asList(
-                System.getenv("WINDIR") == null ? null : System.getenv("WINDIR") + "\\Fonts\\msyh.ttc",      // 微软雅黑
-                System.getenv("WINDIR") == null ? null : System.getenv("WINDIR") + "\\Fonts\\simhei.ttf",     // 黑体
-                System.getenv("WINDIR") == null ? null : System.getenv("WINDIR") + "\\Fonts\\simsun.ttc",     // 宋体
-                System.getenv("WINDIR") == null ? null : System.getenv("WINDIR") + "\\Fonts\\simfang.ttf",    // 仿宋
-                "/System/Library/Fonts/STHeiti Light.ttc",                                                      // macOS 黑体
-                "/System/Library/Fonts/PingFang.ttc",                                                           // macOS 苹方
+                System.getenv("WINDIR") == null ? null : System.getenv("WINDIR") + "\\Fonts\\msyh.ttc",      // Microsoft YaHei
+                System.getenv("WINDIR") == null ? null : System.getenv("WINDIR") + "\\Fonts\\simhei.ttf",     // SimHei
+                System.getenv("WINDIR") == null ? null : System.getenv("WINDIR") + "\\Fonts\\simsun.ttc",     // SimSun
+                System.getenv("WINDIR") == null ? null : System.getenv("WINDIR") + "\\Fonts\\simfang.ttf",    // FangSong
+                "/System/Library/Fonts/STHeiti Light.ttc",                                                      // macOS Heiti
+                "/System/Library/Fonts/PingFang.ttc",                                                           // macOS PingFang
                 "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",                                       // Linux Noto CJK
                 "/usr/share/fonts/truetype/arphic/ukai.ttf",                                                    // Linux AR PL UKai
                 "/usr/share/fonts/truetype/arphic/uming.ttc"                                                     // Linux AR PL UMing
@@ -199,11 +199,11 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, Resume> impleme
                 try {
                     return PDType0Font.load(document, f);
                 } catch (Exception ignore) {
-                    // 尝试下一个
+                    // Try the next candidate.
                 }
             }
         }
-        // 回退：仅西文字体，中文会显示为方框
+        // Fallback: western fonts only; CJK glyphs render as squares.
         return PDType1Font.HELVETICA;
     }
 
@@ -253,10 +253,10 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, Resume> impleme
     private Resume getOwnedResume(Long resumeId, Long studentId) {
         Resume resume = getById(resumeId);
         if (resume == null) {
-            throw new RuntimeException("简历不存在");
+            throw new RuntimeException("Resume not found");
         }
         if (!Objects.equals(resume.getStudentId(), studentId)) {
-            throw new RuntimeException("无权操作该简历");
+            throw new RuntimeException("Not authorized to modify this resume");
         }
         return resume;
     }
@@ -268,7 +268,7 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, Resume> impleme
         }
 
         contentStream.setFont(headingFont, 13);
-        contentStream.showText(title + "：");
+        contentStream.showText(title + ":");
         contentStream.newLine();
 
         contentStream.setFont(bodyFont, 12);

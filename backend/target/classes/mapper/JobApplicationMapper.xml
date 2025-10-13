@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.university.employment.mapper.JobApplicationMapper">
 
-    <!-- 分页查询投递记录 -->
+    <!-- Paginated query for job application records -->
     <select id="selectApplicationPage" resultType="com.university.employment.vo.JobApplicationVO">
         SELECT
             ja.id,
@@ -43,7 +43,7 @@
         ORDER BY ja.create_time DESC
     </select>
 
-    <!-- 查询学生投递记录 -->
+    <!-- Query student job application records -->
     <select id="selectStudentApplicationPage" resultType="com.university.employment.vo.JobApplicationVO">
         SELECT
             ja.id,
@@ -69,7 +69,7 @@
         ORDER BY ja.create_time DESC
     </select>
 
-    <!-- 查询HR端投递记录 -->
+    <!-- Query HR job application records -->
     <select id="selectHrApplicationPage" resultType="com.university.employment.vo.JobApplicationVO">
         SELECT
             ja.id,

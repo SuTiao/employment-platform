@@ -5,7 +5,7 @@ import com.university.employment.entity.HrInfo;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * HR信息Mapper接口
+ * HR information mapper interface.
  */
 @Mapper
 public interface HrInfoMapper extends BaseMapper<HrInfo> {

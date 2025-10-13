@@ -5,7 +5,7 @@ import com.university.employment.entity.OperationLog;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * 操作日志Mapper接口
+ * Operation log mapper interface.
  */
 @Mapper
 public interface OperationLogMapper extends BaseMapper<OperationLog> {

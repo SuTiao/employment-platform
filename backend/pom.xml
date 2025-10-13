@@ -11,7 +11,7 @@
     <packaging>jar</packaging>
 
     <name>University Employment Platform</name>
-    <description>高校智慧就业大数据分析服务平台</description>
+    <description>University employment data analytics service platform</description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -143,7 +143,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <release>21</release> <!-- 或 21，与团队约定一致 -->
+                    <release>21</release> <!-- Or 21, aligned with team agreement -->
                     <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>

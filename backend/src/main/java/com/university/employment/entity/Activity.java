@@ -8,7 +8,7 @@ import lombok.EqualsAndHashCode;
 import java.time.LocalDateTime;
 
 /**
- * 活动表
+ * Activity entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -18,65 +18,65 @@ public class Activity extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 活动标题
+     * Activity title.
      */
     private String title;
 
     /**
-     * 活动类型：1-宣讲会，2-双选会
+     * Activity type: 1 - Information session, 2 - Career fair.
      */
     private Integer type;
 
     /**
-     * 活动描述
+     * Activity description.
      */
     private String description;
 
     /**
-     * 开始时间
+     * Start time.
      */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime startTime;
 
     /**
-     * 结束时间
+     * End time.
      */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime endTime;
 
     /**
-     * 地点
+     * Location.
      */
     private String location;
 
     /**
-     * 最大参与人数
+     * Maximum participants.
      */
     private Integer maxParticipants;
 
     /**
-     * 当前参与人数
+     * Current participants.
      */
     private Integer currentParticipants;
 
     /**
-     * 组织者ID（教师ID）
+     * Organizer ID (teacher ID).
      */
     private Long organizerId;
 
     /**
-     * 状态：0-取消，1-正常，2-已结束
+     * Status: 0 - Cancelled, 1 - Active, 2 - Completed.
      */
     private Integer status;
 
     /**
-     * 报名截止时间
+     * Registration deadline.
      */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime registrationDeadline;
 
     /**
-     * 签到二维码
+     * Check-in QR code.
      */
     private String checkInQrCode;
 }

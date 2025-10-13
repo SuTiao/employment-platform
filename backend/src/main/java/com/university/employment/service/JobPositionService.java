@@ -7,47 +7,47 @@ import com.university.employment.entity.JobPosition;
 import com.university.employment.vo.JobPositionVO;
 
 /**
- * 职位服务接口
+ * Job position service interface.
  */
 public interface JobPositionService extends IService<JobPosition> {
 
     /**
-     * 分页查询职位列表
+     * Retrieve a paginated list of job openings.
      */
     PageResult<JobPositionVO> getJobPage(JobSearchDTO searchDTO, Long studentId);
 
     /**
-     * 获取职位详情
+     * Fetch job position details.
      */
     JobPositionVO getJobDetail(Long jobId, Long studentId);
 
     /**
-     * 增加浏览次数
+     * Increase the view count.
      */
     void increaseViewCount(Long jobId);
 
     /**
-     * 发布职位
+     * Publish a job position.
      */
     void publishJob(JobPosition jobPosition);
 
     /**
-     * 更新职位
+     * Update a job position.
      */
     void updateJob(JobPosition jobPosition);
 
     /**
-     * 上下架职位
+     * Toggle job availability.
      */
     void toggleJobStatus(Long jobId, Integer status);
 
     /**
-     * 复制职位
+     * Duplicate a job posting.
      */
     void copyJob(Long jobId);
 
     /**
-     * 批量操作职位
+     * Perform batch job operations.
      */
     void batchOperateJobs(Long[] jobIds, String operation);
 }

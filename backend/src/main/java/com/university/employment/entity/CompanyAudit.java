@@ -8,7 +8,7 @@ import lombok.EqualsAndHashCode;
 import java.time.LocalDateTime;
 
 /**
- * 企业资质审核表
+ * Company qualification audit entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -18,32 +18,32 @@ public class CompanyAudit extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 企业ID
+     * Company ID.
      */
     private Long companyId;
 
     /**
-     * 审核人ID（教师ID）
+     * Auditor ID (teacher ID).
      */
     private Long auditorId;
 
     /**
-     * 状态：1-待审核，2-已通过，3-已驳回
+     * Status: 1 - Pending review, 2 - Approved, 3 - Rejected.
      */
     private Integer status;
 
     /**
-     * 审核材料
+     * Audit materials.
      */
     private String auditMaterials;
 
     /**
-     * 审核意见
+     * Audit remarks.
      */
     private String auditOpinion;
 
     /**
-     * 审核时间
+     * Audit timestamp.
      */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime auditTime;

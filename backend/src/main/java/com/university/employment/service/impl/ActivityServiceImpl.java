@@ -37,7 +37,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * 活动服务实现类
+ * Activity service implementation.
  */
 @Service
 public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> implements ActivityService {
@@ -87,21 +87,21 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
     public void registerActivity(Long activityId, Long participantId, Integer participantType) {
         Activity activity = getById(activityId);
         if (activity == null) {
-            throw new RuntimeException("活动不存在");
+            throw new RuntimeException("Activity not found");
         }
         if (activity.getStatus() == null || activity.getStatus() != 1) {
-            throw new RuntimeException("活动当前不可报名");
+            throw new RuntimeException("Activity is not open for registration");
         }
         if (activity.getRegistrationDeadline() != null
                 && LocalDateTime.now().isAfter(activity.getRegistrationDeadline())) {
-            throw new RuntimeException("报名已截止");
+            throw new RuntimeException("Registration has closed");
         }
         if (activity.getMaxParticipants() != null && activity.getCurrentParticipants() != null
                 && activity.getCurrentParticipants() >= activity.getMaxParticipants()) {
-            throw new RuntimeException("活动名额已满");
+            throw new RuntimeException("Activity capacity has been reached");
         }
 
-        // 检查是否已经报名
+        // Check whether the participant has already registered.
         LambdaQueryWrapper<ActivityRegistration> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(ActivityRegistration::getActivityId, activityId);
 
@@ -112,14 +112,14 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
         }
         
         if (registrationMapper.selectCount(wrapper) > 0) {
-            throw new RuntimeException("您已经报名过该活动");
+            throw new RuntimeException("You have already registered for this activity");
         }
         
-        // 创建报名记录
+        // Create a registration record.
         ActivityRegistration registration = new ActivityRegistration();
         registration.setActivityId(activityId);
         registration.setParticipantType(participantType);
-        registration.setStatus(1); // 待审核
+        registration.setStatus(1); // Pending review
         
         if (participantType == 1) {
             registration.setStudentId(participantId);
@@ -129,10 +129,10 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
 
         registrationMapper.insert(registration);
 
-        // 增加活动参与人数
+        // Increase the activity participant count.
         int updated = baseMapper.increaseParticipants(activityId);
         if (updated == 0) {
-            throw new RuntimeException("活动名额已满");
+            throw new RuntimeException("Activity capacity has been reached");
         }
     }
 
@@ -141,7 +141,7 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
     public void auditActivityRegistration(Long registrationId, Integer status, String remark) {
         ActivityRegistration registration = registrationMapper.selectById(registrationId);
         if (registration == null) {
-            throw new RuntimeException("报名记录不存在");
+            throw new RuntimeException("Registration record not found");
         }
         
         registration.setStatus(status);
@@ -153,7 +153,7 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
     public String generateCheckInQrCode(Long activityId) {
         Activity activity = getById(activityId);
         if (activity == null) {
-            throw new RuntimeException("活动不存在");
+            throw new RuntimeException("Activity not found");
         }
 
         String qrContent = "activity:" + activityId + ":" + System.currentTimeMillis();
@@ -168,7 +168,7 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
 
             return "data:image/png;base64," + base64;
         } catch (IOException e) {
-            throw new RuntimeException("生成二维码失败", e);
+            throw new RuntimeException("Failed to generate QR code", e);
         }
     }
 
@@ -176,7 +176,7 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
     public byte[] exportRegistrationList(Long activityId) {
         Activity activity = getById(activityId);
         if (activity == null) {
-            throw new RuntimeException("活动不存在");
+            throw new RuntimeException("Activity not found");
         }
 
         LambdaQueryWrapper<ActivityRegistration> wrapper = new LambdaQueryWrapper<>();
@@ -185,7 +185,7 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
 
         List<ActivityRegistration> registrations = registrationMapper.selectList(wrapper);
         if (registrations.isEmpty()) {
-            return "报名ID,活动标题,参与者类型,参与者名称,状态,备注,报名时间\n"
+            return "Registration ID,Activity Title,Participant Type,Participant Name,Status,Remark,Registration Time\n"
                     .getBytes(StandardCharsets.UTF_8);
         }
 
@@ -214,7 +214,7 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         StringBuilder builder = new StringBuilder();
-        builder.append("报名ID,活动标题,参与者类型,参与者名称,状态,备注,报名时间").append('\n');
+        builder.append("Registration ID,Activity Title,Participant Type,Participant Name,Status,Remark,Registration Time").append('\n');
 
         for (ActivityRegistration registration : registrations) {
             builder.append(registration.getId()).append(',')
@@ -259,25 +259,25 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
 
     private String getParticipantTypeDesc(Integer participantType) {
         if (Objects.equals(participantType, 1)) {
-            return "学生";
+            return "Student";
         }
         if (Objects.equals(participantType, 2)) {
-            return "企业";
+            return "Company";
         }
-        return "未知";
+        return "Unknown";
     }
 
     private String getRegistrationStatusDesc(Integer status) {
         if (Objects.equals(status, 1)) {
-            return "待审核";
+            return "Pending review";
         }
         if (Objects.equals(status, 2)) {
-            return "已通过";
+            return "Approved";
         }
         if (Objects.equals(status, 3)) {
-            return "已驳回";
+            return "Rejected";
         }
-        return "未知";
+        return "Unknown";
     }
 
     private String escapeCsv(String value) {

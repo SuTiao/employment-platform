@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * 通知控制器
+ * Notification controller.
  */
 @RestController
 @RequestMapping("/api/notification")
@@ -19,7 +19,7 @@ public class NotificationController {
     private NotificationService notificationService;
 
     /**
-     * 分页查询用户通知
+     * Retrieve a paginated list of user notifications.
      */
     @GetMapping("/page")
     public Result<PageResult<Notification>> getUserNotificationPage(
@@ -32,7 +32,7 @@ public class NotificationController {
     }
 
     /**
-     * 标记通知为已读
+     * Mark a notification as read.
      */
     @PutMapping("/{notificationId}/read")
     public Result<Void> markAsRead(@PathVariable Long notificationId,
@@ -42,7 +42,7 @@ public class NotificationController {
     }
 
     /**
-     * 批量标记通知为已读
+     * Batch mark notifications as read.
      */
     @PutMapping("/batch/read")
     public Result<Void> batchMarkAsRead(@RequestHeader("User-Id") Long userId,
@@ -52,7 +52,7 @@ public class NotificationController {
     }
 
     /**
-     * 获取未读通知数量
+     * Fetch the number of unread notifications.
      */
     @GetMapping("/unread-count")
     public Result<Integer> getUnreadCount(@RequestHeader("User-Id") Long userId,

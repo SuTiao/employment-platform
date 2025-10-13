@@ -6,7 +6,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 用户表
+ * System user entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -16,43 +16,43 @@ public class SysUser extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 用户名
+     * Username.
      */
     private String username;
 
     /**
-     * 密码
+     * Password.
      */
     @JsonIgnore
     private String password;
 
     /**
-     * 真实姓名
+     * Full name.
      */
     private String realName;
 
     /**
-     * 手机号
+     * Phone number.
      */
     private String phone;
 
     /**
-     * 邮箱
+     * Email address.
      */
     private String email;
 
     /**
-     * 头像
+     * Avatar URL.
      */
     private String avatar;
 
     /**
-     * 用户类型：1-学生，2-HR，3-教师，4-管理员
+     * User type: 1 - Student, 2 - HR, 3 - Teacher, 4 - Administrator.
      */
     private Integer userType;
 
     /**
-     * 状态：0-禁用，1-启用
+     * Status: 0 - Disabled, 1 - Enabled.
      */
     private Integer status;
 }

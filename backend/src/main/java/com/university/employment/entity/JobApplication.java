@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 投递记录表
+ * Job application entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -15,32 +15,32 @@ public class JobApplication extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 学生ID
+     * Student ID.
      */
     private Long studentId;
 
     /**
-     * 职位ID
+     * Job ID.
      */
     private Long jobId;
 
     /**
-     * 简历ID
+     * Resume ID.
      */
     private Long resumeId;
 
     /**
-     * 状态：1-已投递，2-已查看，3-已邀约，4-已录用，5-已淘汰
+     * Status: 1 - Applied, 2 - Reviewed, 3 - Interview invited, 4 - Hired, 5 - Rejected.
      */
     private Integer status;
 
     /**
-     * 消息内容
+     * Message content.
      */
     private String message;
 
     /**
-     * 附件URL
+     * Attachment URL.
      */
     private String attachmentUrl;
 }

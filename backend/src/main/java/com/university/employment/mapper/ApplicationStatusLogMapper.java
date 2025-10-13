@@ -5,7 +5,7 @@ import com.university.employment.entity.ApplicationStatusLog;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * 投递状态变更记录Mapper接口
+ * Job application status log mapper interface.
  */
 @Mapper
 public interface ApplicationStatusLogMapper extends BaseMapper<ApplicationStatusLog> {

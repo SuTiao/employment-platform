@@ -5,7 +5,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
- * 高校智慧就业大数据分析服务平台启动类
+ * Entry point for the University Employment Data Analytics Platform.
  */
 @SpringBootApplication
 @MapperScan("com.university.employment.mapper")

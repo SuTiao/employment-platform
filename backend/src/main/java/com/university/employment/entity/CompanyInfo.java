@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 企业信息表
+ * Company information entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -15,57 +15,57 @@ public class CompanyInfo extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 企业名称
+     * Company name.
      */
     private String companyName;
 
     /**
-     * 企业代码
+     * Company code.
      */
     private String companyCode;
 
     /**
-     * 行业
+     * Industry.
      */
     private String industry;
 
     /**
-     * 企业规模
+     * Company size.
      */
     private String companySize;
 
     /**
-     * 企业类型
+     * Company type.
      */
     private String companyType;
 
     /**
-     * 地址
+     * Address.
      */
     private String address;
 
     /**
-     * 官网
+     * Website.
      */
     private String website;
 
     /**
-     * 企业描述
+     * Company description.
      */
     private String description;
 
     /**
-     * 企业logo
+     * Company logo.
      */
     private String logo;
 
     /**
-     * 状态：0-禁用，1-启用
+     * Status: 0 - Disabled, 1 - Enabled.
      */
     private Integer status;
 
     /**
-     * 是否认证：0-未认证，1-已认证
+     * Verification flag: 0 - Unverified, 1 - Verified.
      */
     private Integer isVerified;
 }

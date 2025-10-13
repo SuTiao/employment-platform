@@ -10,7 +10,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 /**
- * 简历控制器
+ * Resume controller.
  */
 @RestController
 @RequestMapping("/api/resume")
@@ -20,7 +20,7 @@ public class ResumeController {
     private ResumeService resumeService;
 
     /**
-     * 创建简历
+     * Create a resume.
      */
     @PostMapping
     public Result<Void> createResume(@Valid @RequestBody Resume resume,
@@ -31,7 +31,7 @@ public class ResumeController {
     }
 
     /**
-     * 更新简历
+     * Update a resume.
      */
     @PutMapping("/{resumeId}")
     public Result<Void> updateResume(@PathVariable Long resumeId,
@@ -44,7 +44,7 @@ public class ResumeController {
     }
 
     /**
-     * 获取学生简历列表
+     * Retrieve the resume list for a student.
      */
     @GetMapping("/student")
     public Result<List<Resume>> getStudentResumes(@RequestHeader("User-Id") Long studentId) {
@@ -53,7 +53,7 @@ public class ResumeController {
     }
 
     /**
-     * 设置默认简历
+     * Set the default resume.
      */
     @PutMapping("/{resumeId}/default")
     public Result<Void> setDefaultResume(@PathVariable Long resumeId,
@@ -63,7 +63,7 @@ public class ResumeController {
     }
 
     /**
-     * 导出简历PDF
+     * Export the resume as a PDF.
      */
     @GetMapping("/{resumeId}/export")
     public Result<byte[]> exportResumePdf(@PathVariable Long resumeId,

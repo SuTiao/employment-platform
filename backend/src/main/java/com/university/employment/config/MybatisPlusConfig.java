@@ -11,13 +11,13 @@ import org.springframework.context.annotation.Configuration;
 import java.time.LocalDateTime;
 
 /**
- * MyBatis Plus配置
+ * MyBatis Plus configuration.
  */
 @Configuration
 public class MybatisPlusConfig implements MetaObjectHandler {
 
     /**
-     * 分页插件
+     * Pagination interceptor.
      */
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {
@@ -27,7 +27,7 @@ public class MybatisPlusConfig implements MetaObjectHandler {
     }
 
     /**
-     * 插入时自动填充
+     * Auto-fill fields on insert.
      */
     @Override
     public void insertFill(MetaObject metaObject) {
@@ -36,7 +36,7 @@ public class MybatisPlusConfig implements MetaObjectHandler {
     }
 
     /**
-     * 更新时自动填充
+     * Auto-fill fields on update.
      */
     @Override
     public void updateFill(MetaObject metaObject) {

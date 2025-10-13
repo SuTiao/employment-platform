@@ -11,31 +11,31 @@ import org.apache.ibatis.annotations.Param;
 import java.util.Map;
 
 /**
- * 职位Mapper接口
+ * Job position mapper interface.
  */
 @Mapper
 public interface JobPositionMapper extends BaseMapper<JobPosition> {
 
     /**
-     * 分页查询职位列表（带筛选条件）
+     * Retrieve a paginated list of job positions with filters.
      */
     IPage<JobPositionVO> selectJobPage(Page<JobPositionVO> page,
                                       @Param("studentId") Long studentId,
                                       @Param("params") Map<String, Object> params);
 
     /**
-     * 查询职位详情
+     * Query job position details.
      */
     JobPositionVO selectJobDetail(@Param("jobId") Long jobId,
                                   @Param("studentId") Long studentId);
 
     /**
-     * 增加浏览次数
+     * Increment the view count.
      */
     int increaseViewCount(@Param("jobId") Long jobId);
 
     /**
-     * 增加投递次数
+     * Increment the application count.
      */
     int increaseApplyCount(@Param("jobId") Long jobId);
 }

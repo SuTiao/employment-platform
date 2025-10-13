@@ -5,7 +5,7 @@ import com.university.employment.entity.SysUser;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * 用户Mapper接口
+ * System user mapper interface.
  */
 @Mapper
 public interface SysUserMapper extends BaseMapper<SysUser> {

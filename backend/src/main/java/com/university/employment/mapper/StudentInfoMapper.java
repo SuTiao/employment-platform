@@ -5,7 +5,7 @@ import com.university.employment.entity.StudentInfo;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * 学生信息Mapper接口
+ * Student information mapper interface.
  */
 @Mapper
 public interface StudentInfoMapper extends BaseMapper<StudentInfo> {

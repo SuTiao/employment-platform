@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * 投递记录服务实现类
+ * Job application service implementation.
  */
 @Service
 public class JobApplicationServiceImpl extends ServiceImpl<JobApplicationMapper, JobApplication> implements JobApplicationService {
@@ -42,28 +42,28 @@ public class JobApplicationServiceImpl extends ServiceImpl<JobApplicationMapper,
     @Override
     @Transactional
     public void applyJob(JobApplicationDTO applicationDTO, Long studentId) {
-        // 检查是否已经投递过
+        // Check for duplicate submissions.
         LambdaQueryWrapper<JobApplication> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(JobApplication::getStudentId, studentId)
                .eq(JobApplication::getJobId, applicationDTO.getJobId());
 
         if (count(wrapper) > 0) {
-            throw new RuntimeException("您已经投递过该职位");
+            throw new RuntimeException("You have already applied for this position");
         }
 
-        // 校验职位有效性
+        // Validate job posting status.
         JobPosition jobPosition = jobPositionMapper.selectById(applicationDTO.getJobId());
         if (jobPosition == null || jobPosition.getStatus() == null || jobPosition.getStatus() == 0) {
-            throw new RuntimeException("职位不可投递");
+            throw new RuntimeException("This position is not accepting applications");
         }
 
-        // 校验简历归属
+        // Validate resume ownership.
         Resume resume = resumeMapper.selectById(applicationDTO.getResumeId());
         if (resume == null || !studentId.equals(resume.getStudentId())) {
-            throw new RuntimeException("简历不存在或无权限");
+            throw new RuntimeException("Resume not found or access denied");
         }
 
-        // 创建投递记录
+        // Create application record.
         JobApplication application = new JobApplication();
         application.setStudentId(studentId);
         application.setJobId(applicationDTO.getJobId());
@@ -74,12 +74,12 @@ public class JobApplicationServiceImpl extends ServiceImpl<JobApplicationMapper,
         
         save(application);
 
-        // 增加职位投递次数
+        // Increment job application count.
         jobPositionMapper.increaseApplyCount(applicationDTO.getJobId());
 
-        // 记录状态变更日志
+        // Record status change log.
         recordStatusLog(application.getId(), null, ApplicationStatus.APPLIED.getCode(), 
-                       studentId, 1, "学生投递");
+                       studentId, 1, "Student submission");
     }
 
     @Override
@@ -111,14 +111,14 @@ public class JobApplicationServiceImpl extends ServiceImpl<JobApplicationMapper,
     public void updateApplicationStatus(Long applicationId, Integer status, String remark, Long operatorId, Integer operatorType) {
         JobApplication application = getById(applicationId);
         if (application == null) {
-            throw new RuntimeException("投递记录不存在");
+            throw new RuntimeException("Application record not found");
         }
         
         Integer oldStatus = application.getStatus();
         application.setStatus(status);
         updateById(application);
         
-        // 记录状态变更日志
+        // Record status change log.
         recordStatusLog(applicationId, oldStatus, status, operatorId, operatorType, remark);
     }
 
@@ -143,7 +143,7 @@ public class JobApplicationServiceImpl extends ServiceImpl<JobApplicationMapper,
     }
 
     /**
-     * 记录状态变更日志
+     * Record an application status change log entry.
      */
     private void recordStatusLog(Long applicationId, Integer fromStatus, Integer toStatus, 
                                 Long operatorId, Integer operatorType, String remark) {

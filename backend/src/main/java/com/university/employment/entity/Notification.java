@@ -8,7 +8,7 @@ import lombok.EqualsAndHashCode;
 import java.time.LocalDateTime;
 
 /**
- * 通知表
+ * Notification entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -18,42 +18,42 @@ public class Notification extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 接收者ID
+     * Receiver ID.
      */
     private Long receiverId;
 
     /**
-     * 接收者类型：1-学生，2-HR，3-教师，4-管理员
+     * Receiver type: 1 - Student, 2 - HR, 3 - Teacher, 4 - Administrator.
      */
     private Integer receiverType;
 
     /**
-     * 通知标题
+     * Notification title.
      */
     private String title;
 
     /**
-     * 通知内容
+     * Notification content.
      */
     private String content;
 
     /**
-     * 通知类型：1-系统消息，2-投递状态，3-活动提醒
+     * Notification type: 1 - System message, 2 - Application status, 3 - Activity reminder.
      */
     private Integer type;
 
     /**
-     * 关联ID
+     * Related record ID.
      */
     private Long relatedId;
 
     /**
-     * 是否已读：0-未读，1-已读
+     * Read flag: 0 - Unread, 1 - Read.
      */
     private Integer isRead;
 
     /**
-     * 阅读时间
+     * Read timestamp.
      */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime readTime;

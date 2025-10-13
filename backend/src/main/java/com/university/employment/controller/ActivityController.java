@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 
 /**
- * 活动控制器
+ * Activity controller.
  */
 @RestController
 @RequestMapping("/api/activity")
@@ -20,7 +20,7 @@ public class ActivityController {
     private ActivityService activityService;
 
     /**
-     * 分页查询活动列表
+     * Retrieve a paginated list of activities.
      */
     @GetMapping("/page")
     public Result<PageResult<Activity>> getActivityPage(
@@ -33,7 +33,7 @@ public class ActivityController {
     }
 
     /**
-     * 创建活动（教师端）
+     * Create an activity (teacher portal).
      */
     @PostMapping
     public Result<Void> createActivity(@Valid @RequestBody Activity activity,
@@ -44,7 +44,7 @@ public class ActivityController {
     }
 
     /**
-     * 更新活动（教师端）
+     * Update an activity (teacher portal).
      */
     @PutMapping("/{activityId}")
     public Result<Void> updateActivity(@PathVariable Long activityId,
@@ -57,7 +57,7 @@ public class ActivityController {
     }
 
     /**
-     * 报名活动
+     * Register for an activity.
      */
     @PostMapping("/{activityId}/register")
     public Result<Void> registerActivity(@PathVariable Long activityId,
@@ -65,12 +65,12 @@ public class ActivityController {
                                         @RequestHeader("User-Id") Long participantId) {
         activityService.registerActivity(activityId, participantId, participantType);
         Result<Void> result = Result.success();
-        result.setMessage("报名成功");
+        result.setMessage("Registration successful");
         return result;
     }
 
     /**
-     * 审核活动报名（教师端）
+     * Review activity registrations (teacher portal).
      */
     @PutMapping("/registration/{registrationId}/audit")
     public Result<Void> auditActivityRegistration(@PathVariable Long registrationId,
@@ -82,7 +82,7 @@ public class ActivityController {
     }
 
     /**
-     * 生成签到二维码（教师端）
+     * Generate a check-in QR code (teacher portal).
      */
     @GetMapping("/{activityId}/qr-code")
     public Result<String> generateCheckInQrCode(@PathVariable Long activityId,
@@ -92,7 +92,7 @@ public class ActivityController {
     }
 
     /**
-     * 导出报名名单（教师端）
+     * Export the registration roster (teacher portal).
      */
     @GetMapping("/{activityId}/export")
     public Result<byte[]> exportRegistrationList(@PathVariable Long activityId,

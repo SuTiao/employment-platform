@@ -8,25 +8,25 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 /**
- * 通知Mapper接口
+ * Notification mapper interface.
  */
 @Mapper
 public interface NotificationMapper extends BaseMapper<Notification> {
 
     /**
-     * 分页查询用户通知
+     * Retrieve a paginated list of user notifications.
      */
     IPage<Notification> selectUserNotificationPage(Page<Notification> page, 
                                                   @Param("receiverId") Long receiverId, 
                                                   @Param("receiverType") Integer receiverType);
 
     /**
-     * 标记通知为已读
+     * Mark a notification as read.
      */
     int markAsRead(@Param("notificationId") Long notificationId);
 
     /**
-     * 批量标记通知为已读
+     * Batch mark notifications as read.
      */
     int batchMarkAsRead(@Param("receiverId") Long receiverId, @Param("receiverType") Integer receiverType);
 }

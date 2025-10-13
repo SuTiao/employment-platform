@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 简历表
+ * Resume entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -15,52 +15,52 @@ public class Resume extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 学生ID
+     * Student ID.
      */
     private Long studentId;
 
     /**
-     * 简历标题
+     * Resume title.
      */
     private String title;
 
     /**
-     * 基本信息
+     * Basic information.
      */
     private String basicInfo;
 
     /**
-     * 教育经历
+     * Education history.
      */
     private String educationInfo;
 
     /**
-     * 项目经历
+     * Project experience.
      */
     private String projectInfo;
 
     /**
-     * 技能信息
+     * Skills.
      */
     private String skillInfo;
 
     /**
-     * 获奖信息
+     * Awards.
      */
     private String awardInfo;
 
     /**
-     * 附件URL
+     * Attachment URL.
      */
     private String attachmentUrl;
 
     /**
-     * 完整度百分比
+     * Completeness percentage.
      */
     private Integer completeness;
 
     /**
-     * 是否默认简历
+     * Indicates whether this is the default resume.
      */
     private Integer isDefault;
 }

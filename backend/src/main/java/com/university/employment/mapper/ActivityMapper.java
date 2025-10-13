@@ -10,18 +10,18 @@ import org.apache.ibatis.annotations.Param;
 import java.util.Map;
 
 /**
- * 活动Mapper接口
+ * Activity mapper interface.
  */
 @Mapper
 public interface ActivityMapper extends BaseMapper<Activity> {
 
     /**
-     * 分页查询活动列表
+     * Retrieve a paginated list of activities.
      */
     IPage<Activity> selectActivityPage(Page<Activity> page, @Param("params") Map<String, Object> params);
 
     /**
-     * 增加参与人数
+     * Increment the participant count.
      */
     int increaseParticipants(@Param("activityId") Long activityId);
 }

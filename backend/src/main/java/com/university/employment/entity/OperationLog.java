@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 操作日志表
+ * Operation log entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -15,37 +15,37 @@ public class OperationLog extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 用户ID
+     * User ID.
      */
     private Long userId;
 
     /**
-     * 用户类型
+     * User type.
      */
     private Integer userType;
 
     /**
-     * 操作
+     * Operation name.
      */
     private String operation;
 
     /**
-     * 请求方法
+     * Request method.
      */
     private String method;
 
     /**
-     * 请求参数
+     * Request parameters.
      */
     private String params;
 
     /**
-     * IP地址
+     * IP address.
      */
     private String ip;
 
     /**
-     * 操作地点
+     * Operation location.
      */
     private String location;
 }

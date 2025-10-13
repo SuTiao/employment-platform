@@ -11,25 +11,25 @@ import org.apache.ibatis.annotations.Param;
 import java.util.Map;
 
 /**
- * 投递记录Mapper接口
+ * Job application mapper interface.
  */
 @Mapper
 public interface JobApplicationMapper extends BaseMapper<JobApplication> {
 
     /**
-     * 分页查询投递记录
+     * Retrieve a paginated list of job applications.
      */
     IPage<JobApplicationVO> selectApplicationPage(Page<JobApplicationVO> page,
                                                  @Param("params") Map<String, Object> params);
 
     /**
-     * 查询学生投递记录
+     * Query job applications submitted by a student.
      */
     IPage<JobApplicationVO> selectStudentApplicationPage(Page<JobApplicationVO> page,
                                                          @Param("studentId") Long studentId);
 
     /**
-     * 查询HR端投递记录
+     * Query job applications visible to an HR user.
      */
     IPage<JobApplicationVO> selectHrApplicationPage(Page<JobApplicationVO> page,
                                                    @Param("hrId") Long hrId);

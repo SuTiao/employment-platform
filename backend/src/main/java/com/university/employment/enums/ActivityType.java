@@ -4,13 +4,13 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
- * 活动类型枚举
+ * Activity type enumeration.
  */
 @Getter
 @AllArgsConstructor
 public enum ActivityType {
-    PRESENTATION(1, "宣讲会"),
-    JOB_FAIR(2, "双选会");
+    PRESENTATION(1, "Information session"),
+    JOB_FAIR(2, "Career fair");
 
     private final Integer code;
     private final String desc;

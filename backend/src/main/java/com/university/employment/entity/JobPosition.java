@@ -8,7 +8,7 @@ import lombok.EqualsAndHashCode;
 import java.time.LocalDateTime;
 
 /**
- * 职位表
+ * Job position entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -18,7 +18,7 @@ public class JobPosition extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 企业ID
+     * Company ID.
      */
     private Long companyId;
 
@@ -28,78 +28,78 @@ public class JobPosition extends BaseEntity {
     private Long hrId;
 
     /**
-     * 职位标题
+     * Job title.
      */
     private String title;
 
     /**
-     * 行业
+     * Industry.
      */
     private String industry;
 
     /**
-     * 城市
+     * City.
      */
     private String city;
 
     /**
-     * 最低薪资
+     * Minimum salary.
      */
     private Integer salaryMin;
 
     /**
-     * 最高薪资
+     * Maximum salary.
      */
     private Integer salaryMax;
 
     /**
-     * 学历要求
+     * Education requirement.
      */
     private String educationRequirement;
 
     /**
-     * 工作经验要求
+     * Work experience requirement.
      */
     private String workExperience;
 
     /**
-     * 工作类型
+     * Job type.
      */
     private String jobType;
 
     /**
-     * 职位描述
+     * Job description.
      */
     private String description;
 
     /**
-     * 任职要求
+     * Role requirements.
      */
     private String requirements;
 
     /**
-     * 福利待遇
+     * Benefits.
      */
     private String benefits;
 
     /**
-     * 截止日期
+     * Application deadline.
      */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime deadline;
 
     /**
-     * 状态：0-下架，1-上架
+     * Status: 0 - Offline, 1 - Online.
      */
     private Integer status;
 
     /**
-     * 浏览次数
+     * View count.
      */
     private Integer viewCount;
 
     /**
-     * 投递次数
+     * Application count.
      */
     private Integer applyCount;
 }

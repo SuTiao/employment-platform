@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 职位收藏表
+ * Job favorite entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -15,12 +15,12 @@ public class JobFavorite extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 学生ID
+     * Student ID.
      */
     private Long studentId;
 
     /**
-     * 职位ID
+     * Job ID.
      */
     private Long jobId;
 }

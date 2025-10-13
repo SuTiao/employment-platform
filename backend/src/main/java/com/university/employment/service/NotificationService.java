@@ -5,32 +5,32 @@ import com.university.employment.common.PageResult;
 import com.university.employment.entity.Notification;
 
 /**
- * 通知服务接口
+ * Notification service interface.
  */
 public interface NotificationService extends IService<Notification> {
 
     /**
-     * 分页查询用户通知
+     * Retrieve a paginated list of user notifications.
      */
     PageResult<Notification> getUserNotificationPage(Long receiverId, Integer receiverType, Long current, Long size);
 
     /**
-     * 标记通知为已读
+     * Mark a notification as read.
      */
     void markAsRead(Long notificationId);
 
     /**
-     * 批量标记通知为已读
+     * Batch mark notifications as read.
      */
     void batchMarkAsRead(Long receiverId, Integer receiverType);
 
     /**
-     * 获取未读通知数量
+     * Fetch the number of unread notifications.
      */
     Integer getUnreadCount(Long receiverId, Integer receiverType);
 
     /**
-     * 发送通知
+     * Send a notification.
      */
     void sendNotification(Long receiverId, Integer receiverType, String title, String content, Integer type, Long relatedId);
 }

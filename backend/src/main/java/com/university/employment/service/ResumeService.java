@@ -6,37 +6,37 @@ import com.university.employment.entity.Resume;
 import java.util.List;
 
 /**
- * 简历服务接口
+ * Resume service interface.
  */
 public interface ResumeService extends IService<Resume> {
 
     /**
-     * 创建简历
+     * Create a resume.
      */
     void createResume(Resume resume);
 
     /**
-     * 更新简历
+     * Update a resume.
      */
     void updateResume(Resume resume);
 
     /**
-     * 获取学生简历列表
+     * Retrieve the resume list for a student.
      */
     List<Resume> getStudentResumes(Long studentId);
 
     /**
-     * 设置默认简历
+     * Set the default resume.
      */
     void setDefaultResume(Long resumeId, Long studentId);
 
     /**
-     * 计算简历完整度
+     * Calculate resume completeness.
      */
     Integer calculateCompleteness(Resume resume);
 
     /**
-     * 导出简历PDF
+     * Export the resume as a PDF.
      */
     byte[] exportResumePdf(Long resumeId);
 }

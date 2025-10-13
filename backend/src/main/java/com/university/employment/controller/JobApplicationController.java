@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 
 /**
- * 投递记录控制器
+ * Job application controller.
  */
 @RestController
 @RequestMapping("/api/application")
@@ -22,19 +22,19 @@ public class JobApplicationController {
     private JobApplicationService jobApplicationService;
 
     /**
-     * 投递职位（学生端）
+     * Submit a job application (student portal).
      */
     @PostMapping("/apply")
     public Result<Void> applyJob(@Valid @RequestBody JobApplicationDTO applicationDTO,
                                 @RequestHeader("User-Id") Long studentId) {
         jobApplicationService.applyJob(applicationDTO, studentId);
         Result<Void> result = Result.success();
-        result.setMessage("投递成功");
+        result.setMessage("Application submitted successfully");
         return result;
     }
 
     /**
-     * 分页查询学生投递记录
+     * Retrieve a paginated view of student applications.
      */
     @GetMapping("/student/page")
     public Result<PageResult<JobApplicationVO>> getStudentApplicationPage(
@@ -46,7 +46,7 @@ public class JobApplicationController {
     }
 
     /**
-     * 分页查询HR端投递记录
+     * Retrieve a paginated view of HR applications.
      */
     @GetMapping("/hr/page")
     public Result<PageResult<JobApplicationVO>> getHrApplicationPage(
@@ -58,7 +58,7 @@ public class JobApplicationController {
     }
 
     /**
-     * 更新投递状态（HR端）
+     * Update an application status (HR portal).
      */
     @PutMapping("/{applicationId}/status")
     public Result<Void> updateApplicationStatus(@PathVariable Long applicationId,
@@ -70,7 +70,7 @@ public class JobApplicationController {
     }
 
     /**
-     * 获取投递状态变更记录
+     * Fetch application status change logs.
      */
     @GetMapping("/{applicationId}/logs")
     public Result<PageResult<ApplicationStatusLog>> getApplicationStatusLogs(
@@ -82,7 +82,7 @@ public class JobApplicationController {
     }
 
     /**
-     * 批量更新投递状态（HR端）
+     * Batch update application statuses (HR portal).
      */
     @PostMapping("/batch/status")
     public Result<Void> batchUpdateApplicationStatus(@RequestBody Long[] applicationIds,

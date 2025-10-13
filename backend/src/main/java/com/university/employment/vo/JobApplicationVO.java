@@ -6,7 +6,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * 投递记录VO
+ * Job application view object.
  */
 @Data
 public class JobApplicationVO {

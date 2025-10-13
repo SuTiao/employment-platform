@@ -8,37 +8,37 @@ import com.university.employment.entity.JobApplication;
 import com.university.employment.vo.JobApplicationVO;
 
 /**
- * 投递记录服务接口
+ * Job application service interface.
  */
 public interface JobApplicationService extends IService<JobApplication> {
 
     /**
-     * 投递职位
+     * Submit a job application.
      */
     void applyJob(JobApplicationDTO applicationDTO, Long studentId);
 
     /**
-     * 分页查询学生投递记录
+     * Retrieve a paginated list of student applications.
      */
     PageResult<JobApplicationVO> getStudentApplicationPage(Long studentId, Long current, Long size);
 
     /**
-     * 分页查询HR端投递记录
+     * Retrieve a paginated list of HR applications.
      */
     PageResult<JobApplicationVO> getHrApplicationPage(Long hrId, Long current, Long size);
 
     /**
-     * 更新投递状态
+     * Update an application status.
      */
     void updateApplicationStatus(Long applicationId, Integer status, String remark, Long operatorId, Integer operatorType);
 
     /**
-     * 获取投递状态变更记录
+     * Fetch application status change logs.
      */
     PageResult<ApplicationStatusLog> getApplicationStatusLogs(Long applicationId, Long current, Long size);
 
     /**
-     * 批量更新投递状态
+     * Batch update application statuses.
      */
     void batchUpdateApplicationStatus(Long[] applicationIds, Integer status, String remark, Long operatorId, Integer operatorType);
 }

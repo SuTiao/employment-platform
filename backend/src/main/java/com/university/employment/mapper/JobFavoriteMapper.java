@@ -5,7 +5,7 @@ import com.university.employment.entity.JobFavorite;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * 职位收藏Mapper接口
+ * Job favorite mapper interface.
  */
 @Mapper
 public interface JobFavoriteMapper extends BaseMapper<JobFavorite> {

@@ -5,7 +5,7 @@ import com.university.employment.entity.Resume;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * 简历Mapper接口
+ * Resume mapper interface.
  */
 @Mapper
 public interface ResumeMapper extends BaseMapper<Resume> {

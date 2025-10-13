@@ -5,7 +5,7 @@ import com.university.employment.entity.CompanyAudit;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * 企业资质审核Mapper接口
+ * Company qualification audit mapper interface.
  */
 @Mapper
 public interface CompanyAuditMapper extends BaseMapper<CompanyAudit> {

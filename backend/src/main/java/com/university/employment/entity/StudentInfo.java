@@ -8,7 +8,7 @@ import lombok.EqualsAndHashCode;
 import java.time.LocalDate;
 
 /**
- * 学生信息表
+ * Student information entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -18,53 +18,53 @@ public class StudentInfo extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 用户ID
+     * User ID.
      */
     private Long userId;
 
     /**
-     * 学号
+     * Student number.
      */
     private String studentNo;
 
     /**
-     * 学院
+     * College.
      */
     private String college;
 
     /**
-     * 专业
+     * Major.
      */
     private String major;
 
     /**
-     * 年级
+     * Grade.
      */
     private String grade;
 
     /**
-     * 班级
+     * Class name.
      */
     private String className;
 
     /**
-     * 性别：0-女，1-男
+     * Gender: 0 - Female, 1 - Male.
      */
     private Integer gender;
 
     /**
-     * 出生日期
+     * Birth date.
      */
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate birthDate;
 
     /**
-     * 政治面貌
+     * Political affiliation.
      */
     private String politicalStatus;
 
     /**
-     * 籍贯
+     * Place of origin.
      */
     private String nativePlace;
 }

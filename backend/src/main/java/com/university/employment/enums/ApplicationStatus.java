@@ -4,16 +4,16 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
- * 投递状态枚举
+ * Job application status enumeration.
  */
 @Getter
 @AllArgsConstructor
 public enum ApplicationStatus {
-    APPLIED(1, "已投递"),
-    VIEWED(2, "已查看"),
-    INVITED(3, "已邀约"),
-    HIRED(4, "已录用"),
-    REJECTED(5, "已淘汰");
+    APPLIED(1, "Applied"),
+    VIEWED(2, "Reviewed"),
+    INVITED(3, "Interview invited"),
+    HIRED(4, "Hired"),
+    REJECTED(5, "Rejected");
 
     private final Integer code;
     private final String desc;

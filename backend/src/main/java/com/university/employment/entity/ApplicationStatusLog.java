@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 投递状态变更记录表
+ * Job application status change log entity.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -15,32 +15,32 @@ public class ApplicationStatusLog extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 投递ID
+     * Application ID.
      */
     private Long applicationId;
 
     /**
-     * 原状态
+     * Previous status.
      */
     private Integer fromStatus;
 
     /**
-     * 新状态
+     * New status.
      */
     private Integer toStatus;
 
     /**
-     * 操作人ID
+     * Operator ID.
      */
     private Long operatorId;
 
     /**
-     * 操作人类型：1-学生，2-HR，3-教师，4-管理员
+     * Operator type: 1 - Student, 2 - HR, 3 - Teacher, 4 - Administrator.
      */
     private Integer operatorType;
 
     /**
-     * 备注
+     * Remark.
      */
     private String remark;
 }

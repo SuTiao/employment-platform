@@ -5,7 +5,7 @@ import lombok.Data;
 import java.util.List;
 
 /**
- * 分页结果
+ * Paginated result container.
  */
 @Data
 public class PageResult<T> {

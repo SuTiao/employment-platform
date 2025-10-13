@@ -1,170 +1,58 @@
-# 高校智慧就业大数据分析服务平台 - 系统架构
+# University Employment Data Analytics Platform – System Architecture
 
-## 整体架构
+## Overall Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        前端层 (Frontend)                        │
-├─────────────────────────────────────────────────────────────────┤
-│  学生端        │    HR端        │    教师端      │   管理员端     │
-│  - 职位浏览    │  - 职位管理    │  - 活动管理    │  - 用户管理    │
-│  - 投递记录    │  - 候选人处理  │  - 数据统计    │  - 系统管理    │
-│  - 简历中心    │  - 活动参与    │  - 企业审核    │  - 日志管理    │
-│  - 活动报名    │  - 数据统计    │  - 报名审核    │               │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                      API网关层 (Gateway)                        │
-├─────────────────────────────────────────────────────────────────┤
-│  - 请求路由    - 认证授权    - 限流熔断    - 日志记录            │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    应用服务层 (Application)                     │
-├─────────────────────────────────────────────────────────────────┤
-│  Controller层                                                   │
-│  ┌─────────────┬─────────────┬─────────────┬─────────────┐      │
-│  │JobPosition  │JobApplication│Resume      │Activity     │      │
-│  │Controller   │Controller   │Controller  │Controller   │      │
-│  └─────────────┴─────────────┴─────────────┴─────────────┘      │
-│                                │                                │
-│  Service层                                                      │
-│  ┌─────────────┬─────────────┬─────────────┬─────────────┐      │
-│  │JobPosition  │JobApplication│Resume      │Activity     │      │
-│  │Service      │Service      │Service     │Service      │      │
-│  └─────────────┴─────────────┴─────────────┴─────────────┘      │
-│                                │                                │
-│  Mapper层                                                       │
-│  ┌─────────────┬─────────────┬─────────────┬─────────────┐      │
-│  │JobPosition  │JobApplication│Resume      │Activity     │      │
-│  │Mapper       │Mapper       │Mapper      │Mapper       │      │
-│  └─────────────┴─────────────┴─────────────┴─────────────┘      │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                      数据存储层 (Storage)                       │
-├─────────────────────────────────────────────────────────────────┤
-│  MySQL数据库                                                    │
-│  ┌─────────────┬─────────────┬─────────────┬─────────────┐      │
-│  │用户管理     │职位管理     │投递管理     │活动管理     │      │
-│  │- sys_user   │- job_position│- job_application│- activity│      │
-│  │- student_info│- company_info│- application_status_log│- activity_registration│
-│  │- hr_info    │- resume     │- job_favorite│- notification│      │
-│  │- company_audit│- operation_log│           │           │      │
-│  └─────────────┴─────────────┴─────────────┴─────────────┘      │
-│                                │                                │
-│  Redis缓存                                                      │
-│  ┌─────────────┬─────────────┬─────────────┬─────────────┐      │
-│  │会话缓存     │数据缓存     │计数器缓存   │分布式锁     │      │
-│  │- JWT Token  │- 热点数据   │- 浏览次数  │- 并发控制   │      │
-│  │- 用户信息   │- 配置信息   │- 投递次数  │- 幂等控制   │      │
-│  └─────────────┴─────────────┴─────────────┴─────────────┘      │
-└─────────────────────────────────────────────────────────────────┘
-```
+The platform follows a layered architecture that separates presentation, business logic, and data access responsibilities.
 
-## 技术架构
+- **Frontend layer**  
+  - Student portal: job discovery, application tracking, resume management, activity enrollment.  
+  - HR portal: job publishing, candidate review, interview scheduling, activity participation.  
+  - Teacher portal: activity creation, participant auditing, performance dashboards, enterprise reviews.  
+  - Administrator portal: user and role management, enterprise audits, system configuration, operation logs.
+- **API gateway**  
+  Handles request routing, authentication, rate limiting, and request logging before delegating to backend services.
+- **Application services**  
+  Spring Boot controllers expose REST APIs, service classes orchestrate business logic, and MyBatis-Plus mappers encapsulate persistence.
+- **Infrastructure layer**  
+  MySQL stores transactional data, Redis accelerates high-read workloads and counters, while object storage (or local disk) persists attachments such as resumes.
 
-### 1. 分层架构
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                       表现层 (Presentation)                     │
-│  - RESTful API                                                  │
-│  - 统一返回格式 (Result<T>)                                     │
-│  - 统一异常处理                                                 │
-│  - 参数校验 (@Valid)                                           │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                       业务层 (Business)                         │
-│  - Service接口和实现类                                          │
-│  - 业务逻辑处理                                                 │
-│  - 事务管理 (@Transactional)                                   │
-│  - 数据转换 (Entity ↔ DTO ↔ VO)                               │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                       数据访问层 (Data Access)                  │
-│  - MyBatis Plus Mapper                                         │
-│  - 自定义SQL (XML)                                             │
-│  - 分页查询                                                     │
-│  - 条件构造器                                                   │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                       数据层 (Data)                             │
-│  - MySQL数据库                                                  │
-│  - Redis缓存                                                    │
-│  - 文件存储                                                     │
-└─────────────────────────────────────────────────────────────────┘
-```
+## Runtime Flow
 
-### 2. 核心组件
+### 1. Authentication and access control
+1. Client submits credentials to `/api/auth/**`.
+2. Backend validates the password (BCrypt) and issues a JWT containing user ID, type, and username.
+3. Subsequent requests include the token in the header; the gateway authorizes access based on role mappings.
 
-#### 2.1 用户认证与授权
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    JWT认证流程                                  │
-├─────────────────────────────────────────────────────────────────┤
-│  1. 用户登录 → 验证用户名密码                                   │
-│  2. 生成JWT Token → 包含用户ID、类型、权限信息                  │
-│  3. 前端存储Token → 每次请求携带Authorization头                │
-│  4. 后端验证Token → 解析用户信息，设置SecurityContext          │
-│  5. 权限检查 → 根据用户类型和角色进行接口访问控制               │
-└─────────────────────────────────────────────────────────────────┘
-```
+### 2. Student application workflow
+1. Student browses job listings (paginated query with filters such as industry, city, salary).
+2. Student selects a resume and submits an application; the system validates duplicate submissions and ownership.
+3. The application is persisted, view/apply counters are updated, and a status-change log entry is recorded.
+4. Both HR and student receive notifications that reflect the current status of the application.
 
-#### 2.2 数据流转
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    数据流转架构                                 │
-├─────────────────────────────────────────────────────────────────┤
-│  前端请求 → Controller → Service → Mapper → 数据库              │
-│     ↓         ↓         ↓        ↓        ↓                    │
-│  JSON格式  参数校验   业务逻辑   SQL执行   数据存储              │
-│     ↓         ↓         ↓        ↓        ↓                    │
-│  统一返回 ← 结果封装 ← 数据转换 ← 结果映射 ← 查询结果            │
-└─────────────────────────────────────────────────────────────────┘
-```
+### 3. HR review workflow
+1. HR accesses their job postings and associated applications through dedicated endpoints.
+2. HR updates application statuses (e.g., reviewed, interview invited, hired, rejected); the platform writes audit logs for each change.
+3. Batch status updates share the same validation and logging routines to ensure consistency.
 
-### 3. 数据库设计
+### 4. Teacher-led activity management
+1. Teachers create campus activities, define participant quotas, and publish registration deadlines.
+2. Students or companies register; duplicate registrations and capacity limits are enforced transactionally.
+3. Teachers audit registrations, export participant lists, and generate QR codes for on-site check-in.
+4. Registration CSV exports include participant meta-data merged from user and company tables.
 
-#### 3.1 核心实体关系
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                      实体关系图                                 │
-├─────────────────────────────────────────────────────────────────┤
-│  SysUser (用户)                                                 │
-│    ├── StudentInfo (学生信息)                                   │
-│    ├── HrInfo (HR信息) → CompanyInfo (企业信息)                │
-│    └── TeacherInfo (教师信息)                                   │
-│                                                                 │
-│  JobPosition (职位) ← CompanyInfo (企业)                        │
-│    ├── JobApplication (投递记录) ← StudentInfo (学生)           │
-│    │   └── ApplicationStatusLog (状态变更记录)                  │
-│    └── JobFavorite (职位收藏) ← StudentInfo (学生)              │
-│                                                                 │
-│  Resume (简历) ← StudentInfo (学生)                             │
-│                                                                 │
-│  Activity (活动) ← TeacherInfo (教师)                           │
-│    └── ActivityRegistration (活动报名)                          │
-│                                                                 │
-│  Notification (通知) → SysUser (用户)                           │
-│                                                                 │
-│  CompanyAudit (企业审核) ← CompanyInfo (企业)                   │
-│                                                                 │
-│  OperationLog (操作日志) ← SysUser (用户)                       │
-└─────────────────────────────────────────────────────────────────┘
-```
+## Database Design
 
-#### 3.2 索引设计
+### 3.1 Core entities
+- `SysUser` – master user record; extended by `StudentInfo`, `HrInfo`, and teacher-specific data.  
+- `CompanyInfo` – enterprise metadata paired with `CompanyAudit` records for qualification review.  
+- `JobPosition`, `JobApplication`, `JobFavorite`, and `ApplicationStatusLog` – encapsulate recruitment workflows.  
+- `Resume` – serialized resume content and completeness scores.  
+- `Activity` and `ActivityRegistration` – activity management and sign-up tracking.  
+- `Notification` and `OperationLog` – cross-cutting communication and audit trails.
+
+### 3.2 Indexing strategy
 ```sql
--- 主要索引
+-- Primary runtime indexes
 CREATE INDEX idx_job_position_company_id ON job_position(company_id);
 CREATE INDEX idx_job_position_status ON job_position(status);
 CREATE INDEX idx_job_application_student_id ON job_application(student_id);
@@ -175,178 +63,56 @@ CREATE INDEX idx_notification_receiver ON notification(receiver_id, receiver_typ
 CREATE INDEX idx_notification_is_read ON notification(is_read);
 ```
 
-### 4. 缓存策略
+## Caching Strategy
 
-#### 4.1 Redis缓存设计
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                      Redis缓存架构                              │
-├─────────────────────────────────────────────────────────────────┤
-│  缓存类型     │  缓存Key格式           │  过期时间    │  用途     │
-│  ────────────┼───────────────────────┼─────────────┼─────────── │
-│  用户信息     │  user:info:{userId}   │  30分钟     │  用户详情  │
-│  职位列表     │  job:list:{hash}      │  10分钟     │  职位搜索  │
-│  职位详情     │  job:detail:{jobId}   │  30分钟     │  职位信息  │
-│  活动列表     │  activity:list:{hash} │  10分钟     │  活动搜索  │
-│  通知未读数   │  notification:unread:{userId}:{type} │ 5分钟 │  未读统计  │
-│  浏览次数     │  job:view:{jobId}     │  1小时      │  浏览统计  │
-│  投递次数     │  job:apply:{jobId}    │  1小时      │  投递统计  │
-└─────────────────────────────────────────────────────────────────┘
-```
+Redis is used to reduce load on MySQL for hot datasets and counters.
 
-### 5. 安全设计
+| Cache type            | Key pattern                               | TTL      | Purpose                         |
+|----------------------|--------------------------------------------|----------|---------------------------------|
+| User profile         | `user:info:{userId}`                       | 30 min   | User detail lookups             |
+| Job list             | `job:list:{sha}`                           | 10 min   | Filtered job search results     |
+| Job detail           | `job:detail:{jobId}`                       | 30 min   | Job description and metadata    |
+| Activity list        | `activity:list:{sha}`                      | 10 min   | Activity catalog                |
+| Notification counter | `notification:unread:{userId}:{type}`      | 5 min    | Unread badge counts             |
+| View counter         | `job:view:{jobId}`                         | 1 hour   | Buffered view statistics        |
+| Apply counter        | `job:apply:{jobId}`                        | 1 hour   | Buffered application statistics |
 
-#### 5.1 安全机制
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                      安全架构                                   │
-├─────────────────────────────────────────────────────────────────┤
-│  1. 身份认证                                                    │
-│     - JWT Token认证                                             │
-│     - 密码加密存储 (BCrypt)                                     │
-│     - 登录失败锁定                                               │
-│                                                                 │
-│  2. 权限控制                                                    │
-│     - 基于角色的访问控制 (RBAC)                                 │
-│     - 接口级权限控制                                             │
-│     - 数据级权限控制                                             │
-│                                                                 │
-│  3. 数据安全                                                    │
-│     - SQL注入防护                                               │
-│     - XSS攻击防护                                               │
-│     - CSRF攻击防护                                              │
-│     - 敏感数据加密                                               │
-│                                                                 │
-│  4. 接口安全                                                    │
-│     - 请求频率限制                                               │
-│     - 参数校验                                                   │
-│     - 异常信息脱敏                                               │
-└─────────────────────────────────────────────────────────────────┘
-```
+## Security Design
 
-### 6. 性能优化
+- **Identity and authentication**: JWT-based stateless sessions, BCrypt password hashing, optional login throttling.  
+- **Authorization**: Role-based access control aligned with user types, endpoint-level permissions, and data scoping.  
+- **Data protection**: Parameter validation, SQL injection prevention (MyBatis-Plus), XSS/CSRF mitigation for exposed endpoints, and encryption for sensitive payloads.  
+- **API hardening**: Request rate limiting at the gateway, consistent error handling with sanitized responses, and audit logging.
 
-#### 6.1 性能优化策略
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    性能优化架构                                 │
-├─────────────────────────────────────────────────────────────────┤
-│  1. 数据库优化                                                  │
-│     - 索引优化                                                   │
-│     - 查询优化                                                   │
-│     - 连接池配置                                                 │
-│     - 读写分离 (可扩展)                                          │
-│                                                                 │
-│  2. 缓存优化                                                    │
-│     - Redis缓存热点数据                                          │
-│     - 本地缓存配置信息                                           │
-│     - 缓存预热策略                                               │
-│     - 缓存更新策略                                               │
-│                                                                 │
-│  3. 应用优化                                                    │
-│     - 异步处理                                                   │
-│     - 批量操作                                                   │
-│     - 分页查询                                                   │
-│     - 懒加载                                                     │
-│                                                                 │
-│  4. 网络优化                                                    │
-│     - 数据压缩                                                   │
-│     - 连接复用                                                   │
-│     - 请求合并                                                   │
-└─────────────────────────────────────────────────────────────────┘
-```
+## Performance Optimization
 
-### 7. 监控与日志
+- Pagination via MyBatis-Plus interceptors for every list endpoint.  
+- Redis caching for hot queries and activity statistics.  
+- Asynchronous notification delivery to decouple user actions from side effects.  
+- Batched database updates for counters and status changes where possible.
 
-#### 7.1 监控体系
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                      监控架构                                   │
-├─────────────────────────────────────────────────────────────────┤
-│  1. 应用监控                                                    │
-│     - JVM监控                                                   │
-│     - 接口响应时间                                               │
-│     - 错误率统计                                                 │
-│     - 并发量监控                                                 │
-│                                                                 │
-│  2. 业务监控                                                    │
-│     - 用户活跃度                                                 │
-│     - 职位发布量                                                 │
-│     - 投递成功率                                                 │
-│     - 活动参与度                                                 │
-│                                                                 │
-│  3. 系统监控                                                    │
-│     - 服务器资源                                                 │
-│     - 数据库性能                                                 │
-│     - Redis性能                                                  │
-│     - 网络状况                                                   │
-│                                                                 │
-│  4. 日志管理                                                    │
-│     - 操作日志记录                                               │
-│     - 错误日志收集                                               │
-│     - 日志分析                                                   │
-│     - 告警机制                                                   │
-└─────────────────────────────────────────────────────────────────┘
-```
+## Operations & Monitoring
 
-## 部署架构
+- Structured operation logs capture user, action, parameters, and origin IP for all privileged operations.  
+- System health dashboards surface key metrics: application throughput, cache hit ratio, job/activity counts, and notification backlog.  
+- Alerting rules monitor latency spikes, database connection pools, and cache saturation.
 
-### 1. 单机部署
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                      单机部署架构                               │
-├─────────────────────────────────────────────────────────────────┤
-│  ┌─────────────────────────────────────────────────────────────┐ │
-│  │                   应用服务器                                │ │
-│  │  ┌─────────────┬─────────────┬─────────────┬─────────────┐  │ │
-│  │  │   Nginx     │  Spring Boot│   MySQL     │    Redis    │  │ │
-│  │  │  (反向代理) │  (应用服务) │  (数据库)   │   (缓存)    │  │ │
-│  │  └─────────────┴─────────────┴─────────────┴─────────────┘  │ │
-│  └─────────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────┘
-```
+## Deployment Architecture
 
-### 2. 集群部署 (可扩展)
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                      集群部署架构                               │
-├─────────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐          │
-│  │  负载均衡   │    │  负载均衡   │    │  负载均衡   │          │
-│  │   (Nginx)   │    │   (Nginx)   │    │   (Nginx)   │          │
-│  └─────────────┘    └─────────────┘    └─────────────┘          │
-│         │                   │                   │               │
-│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐          │
-│  │ 应用服务器1 │    │ 应用服务器2 │    │ 应用服务器3 │          │
-│  │Spring Boot  │    │Spring Boot  │    │Spring Boot  │          │
-│  └─────────────┘    └─────────────┘    └─────────────┘          │
-│         │                   │                   │               │
-│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐          │
-│  │   MySQL     │    │   MySQL     │    │   Redis     │          │
-│  │  (主从)     │    │  (主从)     │    │  (集群)     │          │
-│  └─────────────┘    └─────────────┘    └─────────────┘          │
-└─────────────────────────────────────────────────────────────────┘
-```
+### Single-node deployment
 
-## 扩展性设计
+A consolidated server can host Nginx (reverse proxy), the Spring Boot application, MySQL, and Redis for lightweight scenarios such as demos or coursework submissions.
 
-### 1. 水平扩展
-- 应用服务器集群
-- 数据库读写分离
-- Redis集群
-- 文件存储分布式
+### Scaled deployment
 
-### 2. 功能扩展
-- 微服务拆分
-- 消息队列集成
-- 搜索引擎集成
-- 大数据分析平台
+For production-like environments:
+- Place Nginx or a managed load balancer in front of multiple Spring Boot instances.
+- Run MySQL in a primary/replica configuration with automated backups.
+- Deploy Redis in cluster mode to separate cache and counter workloads.
+- Externalize static assets and resume attachments to object storage.
 
-### 3. 性能扩展
-- CDN加速
-- 数据库分库分表
-- 缓存分层
-- 异步处理
+### DevOps considerations
 
-这个架构设计确保了系统的可扩展性、可维护性和高性能，能够满足高校就业平台的业务需求。
-
+- CI/CD pipeline builds the Maven project, runs automated tests, and publishes Docker images.  
+- Environment-specific configuration is injected via profiles and secrets management.  
+- Infrastructure as code (e.g., Terraform or Ansible) standardizes environment provisioning.

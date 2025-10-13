@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 
 /**
- * 职位控制器
+ * Job position controller.
  */
 @RestController
 @RequestMapping("/api/job")
@@ -22,7 +22,7 @@ public class JobPositionController {
     private JobPositionService jobPositionService;
 
     /**
-     * 分页查询职位列表
+     * Retrieve a paginated list of job openings.
      */
     @PostMapping("/page")
     public Result<PageResult<JobPositionVO>> getJobPage(@RequestBody JobSearchDTO searchDTO,
@@ -32,7 +32,7 @@ public class JobPositionController {
     }
 
     /**
-     * 获取职位详情
+     * Fetch job position details.
      */
     @GetMapping("/{jobId}")
     public Result<JobPositionVO> getJobDetail(@PathVariable Long jobId,
@@ -42,7 +42,7 @@ public class JobPositionController {
     }
 
     /**
-     * 发布职位（HR端）
+     * Publish a job position (HR portal).
      */
     @PostMapping("/publish")
     public Result<Void> publishJob(@Valid @RequestBody JobPosition jobPosition,
@@ -53,7 +53,7 @@ public class JobPositionController {
     }
 
     /**
-     * 更新职位（HR端）
+     * Update a job position (HR portal).
      */
     @PutMapping("/{jobId}")
     public Result<Void> updateJob(@PathVariable Long jobId,
@@ -66,7 +66,7 @@ public class JobPositionController {
     }
 
     /**
-     * 上下架职位（HR端）
+     * Toggle job availability (HR portal).
      */
     @PutMapping("/{jobId}/status")
     public Result<Void> toggleJobStatus(@PathVariable Long jobId,
@@ -77,7 +77,7 @@ public class JobPositionController {
     }
 
     /**
-     * 复制职位（HR端）
+     * Duplicate a job posting (HR portal).
      */
     @PostMapping("/{jobId}/copy")
     public Result<Void> copyJob(@PathVariable Long jobId,
@@ -87,7 +87,7 @@ public class JobPositionController {
     }
 
     /**
-     * 批量操作职位（HR端）
+     * Perform batch job operations (HR portal).
      */
     @PostMapping("/batch")
     public Result<Void> batchOperateJobs(@RequestBody Long[] jobIds,
